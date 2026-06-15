@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #BF00FF;
+  --color-brand-secondary: #708090;
+  --color-brand-text: #2F4F4F;
+  --color-brand-bg-soft: #E5E7EB;
+  
+  --color-brand-purple: #BF00FF;
+  --color-brand-slate: #708090;
+  --color-brand-charcoal: #2F4F4F;
+  --color-brand-soft: #E5E7EB;
+  
+  --font-heading: Montserrat, sans-serif;
+  --font-body: Inter, sans-serif;
+}
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: #2F4F4F;
+  background-color: #FFFFFF;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: #2F4F4F;
+  background-color: #F8FAFC;
+}
+
+@layer base {
+  * {
+    @apply border-brand-bg-soft;
+  }
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+  color: #2F4F4F;
+}
+
+@keyframes aria-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+.animate-aria-pulse {
+  animation: aria-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
