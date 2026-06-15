@@ -13,12 +13,15 @@ interface Stats {
 const PerformanceDashboard = ({ user }: { user: any }) => {
   const [stats, setStats] = useState<Stats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [globalView, setGlobalView] = useState(false);
 
   useEffect(() => {
+    setLoading(true);
     fetch('/api/operations/stats', {
       headers: {
         'x-user-id': user?.id || 'u1',
-        'x-user-role': user?.role || 'Owner'
+        'x-user-role': user?.role || 'Owner',
+        'x-global-view': globalView ? 'true' : 'false'
       }
     })
       .then(res => res.json())
@@ -27,12 +30,29 @@ const PerformanceDashboard = ({ user }: { user: any }) => {
         setLoading(false);
       })
       .catch(err => console.error(err));
-  }, [user]);
+  }, [user, globalView]);
 
-  if (loading) return <div className="p-8 text-center text-brand-secondary animate-pulse font-black uppercase tracking-widest text-xs">Decrypting Performance Intel...</div>;
+  if (loading && !stats) return <div className="p-8 text-center text-brand-secondary animate-pulse font-black uppercase tracking-widest text-xs">Decrypting Performance Intel...</div>;
+
+  const isPrivileged = user?.role === 'Owner' || user?.role === 'Admin';
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
+      <div className="flex justify-between items-end">
+         <div className="space-y-1">
+            <h3 className="text-xl font-black text-brand-charcoal uppercase tracking-tighter">Business <span className="text-brand-primary">Performance</span></h3>
+            <p className="text-[10px] text-brand-secondary font-black uppercase tracking-[0.2em]">{globalView ? 'Global Ecosystem View' : 'Personal Trajectory'}</p>
+         </div>
+         {isPrivileged && (
+            <button 
+              onClick={() => setGlobalView(!globalView)}
+              className={`px-4 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all border ${globalView ? 'bg-brand-primary text-white border-brand-primary' : 'bg-white text-brand-secondary border-brand-bg-soft'}`}
+            >
+               {globalView ? 'Switch to Personal' : 'Switch to Global'}
+            </button>
+         )}
+      </div>
+
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="bg-white p-6 rounded-2xl border border-brand-bg-soft shadow-sm space-y-4">
           <div className="flex justify-between items-start">

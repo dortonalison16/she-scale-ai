@@ -33,8 +33,8 @@ const AriaCoach = () => {
   }, []);
 
   const [input, setInput] = useState('');
-  const [selectedMode, setSelectedMode] = useState('General');
-  const modes = ['General', 'Ads', 'Scripts', 'CEO Consulting', 'Marketing Strategy'];
+  const [selectedMode, setSelectedMode] = useState('CEO Consulting');
+  const modes = ['Ads', 'Scripts', 'CEO Consulting', 'Marketing Strategy'];
   const [trendBrief, setTrendBrief] = useState<TrendBrief | null>(null);
   const [loadingTrends, setLoadingTrends] = useState(true);
   const [context, setContext] = useState<any>({});
@@ -188,6 +188,12 @@ const AriaCoach = () => {
                </div>
             </div>
           )}
+          
+          <div className="pt-4 border-t border-brand-bg-soft/30">
+            <p className="text-[10px] text-brand-secondary font-medium leading-relaxed italic text-center opacity-60">
+              "Aria is an AI strategist. While my logic is based on elite business frameworks, I can make mistakes. Please verify critical facts and financial projections."
+            </p>
+          </div>
         </div>
 
         {/* Input Area */}

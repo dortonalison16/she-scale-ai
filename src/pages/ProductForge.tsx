@@ -30,13 +30,28 @@ const ProductForge = () => {
   const prevStep = () => setCurrentStep(prev => Math.max(prev - 1, 1));
 
   const generateLadder = () => {
-    return [
-      { tier: 'Lead Magnet', name: `The ${wizardData.expertise} Quick-Start Guide`, price: 'Free', icon: <Zap size={16} /> },
-      { tier: 'Low Ticket', name: `${wizardData.niche} Growth Toolkit`, price: '$47', icon: <Target size={16} /> },
-      { tier: 'Core Offer', name: `${wizardData.expertise} Mastery Course`, price: '$997', icon: <Layout size={16} /> },
-      { tier: 'High Ticket', name: `1:1 ${wizardData.expertise} Scaling Intensive`, price: '$5,000+', icon: <Sparkles size={16} /> },
-    ];
+    const leads = 100;
+    const lt_conv = 0.2;
+    const core_conv = 0.15;
+    const accel_conv = 0.1;
+    
+    const lt_revenue = (leads * lt_conv) * 27;
+    const core_revenue = (leads * lt_conv * core_conv) * 297;
+    const accel_revenue = (leads * lt_conv * core_conv * accel_conv) * 1997;
+    const total_est = lt_revenue + core_revenue + accel_revenue;
+
+    return {
+      tiers: [
+        { tier: 'Tier 1: FREE', name: wizardData.expertise ? `${wizardData.expertise} Quick-Start` : 'Lead Magnet', purpose: 'Attract', cta: 'Opt-in', price: '$0', icon: <Zap size={16} /> },
+        { tier: 'Tier 2: LOW-TICKET', name: wizardData.niche ? `${wizardData.niche} Growth Kit` : 'Conversion Tool', purpose: 'Convert', cta: 'Upsell to Core', price: '$27', icon: <Target size={16} /> },
+        { tier: 'Tier 3: CORE OFFER', name: wizardData.expertise ? `${wizardData.expertise} Mastery` : 'Transformation', purpose: 'Transform', cta: 'Offer Accelerator', price: '$297', icon: <Layout size={16} /> },
+        { tier: 'Tier 4: HIGH-TICKET', name: 'Scale Intensive', purpose: 'Premiumize', cta: 'Apply for access', price: '$1,997+', icon: <Sparkles size={16} /> },
+      ],
+      projection: Math.round(total_est)
+    };
   };
+
+  const ladderData = generateLadder();
 
   const generateOffers = () => {
     const offer1 = {
@@ -213,10 +228,9 @@ const ProductForge = () => {
                   <p className="text-brand-secondary text-sm font-medium">Aria has mapped your 4-tier value ladder to ensure maximum LTV.</p>
                </div>
 
-               <div className="max-w-4xl mx-auto relative pt-10 pb-10">
-                  {/* Ladder visualization */}
-                  <div className="space-y-4">
-                     {generateLadder().reverse().map((item, idx) => (
+               <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12 pt-10 pb-10">
+                  <div className="lg:col-span-2 space-y-4">
+                     {ladderData.tiers.slice().reverse().map((item, idx) => (
                         <div key={idx} className="flex items-center group">
                            <div className="w-48 text-right pr-6">
                               <p className="text-[10px] font-black text-brand-primary uppercase tracking-widest mb-1">{item.tier}</p>
@@ -225,12 +239,40 @@ const ProductForge = () => {
                            <div className="flex-1 bg-white border border-brand-bg-soft p-6 rounded-2xl shadow-sm group-hover:border-brand-primary group-hover:shadow-lg transition-all flex items-center justify-between">
                               <div className="flex items-center space-x-4">
                                  <div className="p-3 bg-brand-bg-soft rounded-xl text-brand-charcoal group-hover:bg-brand-primary group-hover:text-white transition-colors">{item.icon}</div>
-                                 <p className="font-bold text-brand-charcoal">{item.name}</p>
+                                 <div className="text-left">
+                                    <p className="font-bold text-brand-charcoal">{item.name}</p>
+                                    <p className="text-[9px] text-brand-secondary uppercase font-black tracking-widest">{item.purpose} → {item.cta}</p>
+                                 </div>
                               </div>
                               <ArrowRight size={18} className="text-brand-bg-soft group-hover:text-brand-primary transition-colors" />
                            </div>
                         </div>
                      ))}
+                  </div>
+                  <div className="lg:col-span-1">
+                     <div className="bg-brand-charcoal p-8 rounded-[2rem] text-white space-y-8 sticky top-0">
+                        <div className="space-y-2">
+                           <p className="text-[10px] font-black text-brand-primary uppercase tracking-[0.2em]">Revenue Projection</p>
+                           <p className="text-5xl font-black tracking-tighter">${ladderData.projection.toLocaleString()}<span className="text-sm text-white/40 ml-2 font-medium">/mo</span></p>
+                        </div>
+                        <div className="space-y-4 pt-6 border-t border-white/10">
+                           <div className="flex justify-between items-center">
+                              <span className="text-[10px] font-black uppercase text-white/60 tracking-widest">Base Leads</span>
+                              <span className="font-bold">100</span>
+                           </div>
+                           <div className="flex justify-between items-center">
+                              <span className="text-[10px] font-black uppercase text-white/60 tracking-widest">LT Conv.</span>
+                              <span className="font-bold text-brand-primary">20%</span>
+                           </div>
+                           <div className="flex justify-between items-center">
+                              <span className="text-[10px] font-black uppercase text-white/60 tracking-widest">Core Conv.</span>
+                              <span className="font-bold text-brand-primary">15%</span>
+                           </div>
+                        </div>
+                        <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
+                           <p className="text-[10px] text-white/60 font-medium leading-relaxed italic">"This is a conservative projection. By focusing on Tier 1 volume, each tier feeds the next." — Aria</p>
+                        </div>
+                     </div>
                   </div>
                </div>
             </div>
